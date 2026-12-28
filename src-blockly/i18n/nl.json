@@ -1,3 +1,14 @@
 {
-    "hiob": "hiob"
+    "hiob": "hiob",
+    "hiob_anyInstance": "alle instanties",
+    "hiob_allDevices": "alle apparaten",
+    "hiob_device": "apparaat",
+    "hiob_message": "bericht",
+    "hiob_tooltip": "Bericht naar HioB sturen",
+    "hiob_log_none": "geen",
+    "hiob_log_debug": "debug",
+    "hiob_log_info": "info",
+    "hiob_log_warn": "warn",
+    "hiob_log_error": "error",
+    "hiob_log": "logniveau"
 }

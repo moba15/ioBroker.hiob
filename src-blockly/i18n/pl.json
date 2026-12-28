@@ -1,3 +1,14 @@
 {
-    "hiob": "hiob"
+    "hiob": "hiob",
+    "hiob_anyInstance": "wszystkie instancje",
+    "hiob_allDevices": "wszystkie urządzenia",
+    "hiob_device": "urządzenie",
+    "hiob_message": "wiadomość",
+    "hiob_tooltip": "Wyślij wiadomość do HioB",
+    "hiob_log_none": "brak",
+    "hiob_log_debug": "debug",
+    "hiob_log_info": "info",
+    "hiob_log_warn": "warn",
+    "hiob_log_error": "error",
+    "hiob_log": "poziom logowania"
 }

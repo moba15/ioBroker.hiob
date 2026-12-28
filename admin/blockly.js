@@ -307,47 +307,146 @@
 
   // src-blockly/i18n/es.json
   var es_default = {
-    hiob: "hiob"
+    hiob: "hiob",
+    hiob_anyInstance: "todas las instancias",
+    hiob_allDevices: "todos los dispositivos",
+    hiob_device: "dispositivo",
+    hiob_message: "mensaje",
+    hiob_tooltip: "Enviar mensaje a HioB",
+    hiob_log_none: "ninguno",
+    hiob_log_debug: "debug",
+    hiob_log_info: "info",
+    hiob_log_warn: "warn",
+    hiob_log_error: "error",
+    hiob_log: "nivel de registro"
   };
 
   // src-blockly/i18n/fr.json
   var fr_default = {
-    hiob: "hiob"
+    hiob: "hiob",
+    hiob_anyInstance: "toutes les instances",
+    hiob_allDevices: "tous les appareils",
+    hiob_device: "appareil",
+    hiob_message: "message",
+    hiob_tooltip: "Envoyer un message à HioB",
+    hiob_log_none: "aucun",
+    hiob_log_debug: "debug",
+    hiob_log_info: "info",
+    hiob_log_warn: "warn",
+    hiob_log_error: "error",
+    hiob_log: "niveau de journalisation"
   };
 
   // src-blockly/i18n/it.json
   var it_default = {
-    hiob: "hiob"
+    hiob: "hiob",
+    hiob_anyInstance: "tutte le istanze",
+    hiob_allDevices: "tutti i dispositivi",
+    hiob_device: "dispositivo",
+    hiob_message: "messaggio",
+    hiob_tooltip: "Invia messaggio a HioB",
+    hiob_log_none: "nessuno",
+    hiob_log_debug: "debug",
+    hiob_log_info: "info",
+    hiob_log_warn: "warn",
+    hiob_log_error: "error",
+    hiob_log: "livello di registro"
   };
 
   // src-blockly/i18n/nl.json
   var nl_default = {
-    hiob: "hiob"
+    hiob: "hiob",
+    hiob_anyInstance: "alle instanties",
+    hiob_allDevices: "alle apparaten",
+    hiob_device: "apparaat",
+    hiob_message: "bericht",
+    hiob_tooltip: "Bericht naar HioB sturen",
+    hiob_log_none: "geen",
+    hiob_log_debug: "debug",
+    hiob_log_info: "info",
+    hiob_log_warn: "warn",
+    hiob_log_error: "error",
+    hiob_log: "logniveau"
   };
 
   // src-blockly/i18n/pl.json
   var pl_default = {
-    hiob: "hiob"
+    hiob: "hiob",
+    hiob_anyInstance: "wszystkie instancje",
+    hiob_allDevices: "wszystkie urządzenia",
+    hiob_device: "urządzenie",
+    hiob_message: "wiadomość",
+    hiob_tooltip: "Wyślij wiadomość do HioB",
+    hiob_log_none: "brak",
+    hiob_log_debug: "debug",
+    hiob_log_info: "info",
+    hiob_log_warn: "warn",
+    hiob_log_error: "error",
+    hiob_log: "poziom logowania"
   };
 
   // src-blockly/i18n/pt.json
   var pt_default = {
-    hiob: "hiob"
+    hiob: "hiob",
+    hiob_anyInstance: "todas as instâncias",
+    hiob_allDevices: "todos os dispositivos",
+    hiob_device: "dispositivo",
+    hiob_message: "mensagem",
+    hiob_tooltip: "Enviar mensagem para HioB",
+    hiob_log_none: "nenhum",
+    hiob_log_debug: "debug",
+    hiob_log_info: "info",
+    hiob_log_warn: "warn",
+    hiob_log_error: "error",
+    hiob_log: "nível de registro"
   };
 
   // src-blockly/i18n/ru.json
   var ru_default = {
-    hiob: "hiob"
+    hiob: "hiob",
+    hiob_anyInstance: "все экземпляры",
+    hiob_allDevices: "все устройства",
+    hiob_device: "устройство",
+    hiob_message: "сообщение",
+    hiob_tooltip: "Отправить сообщение в HioB",
+    hiob_log_none: "нет",
+    hiob_log_debug: "debug",
+    hiob_log_info: "info",
+    hiob_log_warn: "warn",
+    hiob_log_error: "error",
+    hiob_log: "уровень логирования"
   };
 
   // src-blockly/i18n/uk.json
   var uk_default = {
-    hiob: "hiob"
+    hiob: "hiob",
+    hiob_anyInstance: "усі екземпляри",
+    hiob_allDevices: "усі пристрої",
+    hiob_device: "пристрій",
+    hiob_message: "повідомлення",
+    hiob_tooltip: "Надіслати повідомлення в HioB",
+    hiob_log_none: "немає",
+    hiob_log_debug: "debug",
+    hiob_log_info: "info",
+    hiob_log_warn: "warn",
+    hiob_log_error: "error",
+    hiob_log: "рівень логування"
   };
 
   // src-blockly/i18n/zh-cn.json
   var zh_cn_default = {
-    hiob: "hiob"
+    hiob: "hiob",
+    hiob_anyInstance: "所有实例",
+    hiob_allDevices: "所有设备",
+    hiob_device: "设备",
+    hiob_message: "消息",
+    hiob_tooltip: "发送消息到 HioB",
+    hiob_log_none: "无",
+    hiob_log_debug: "debug",
+    hiob_log_info: "info",
+    hiob_log_warn: "warn",
+    hiob_log_error: "error",
+    hiob_log: "日志级别"
   };
 
   // src-blockly/words.ts
