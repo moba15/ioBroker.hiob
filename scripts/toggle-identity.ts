@@ -67,7 +67,7 @@ function updateIoPackage(identity: Identity): boolean {
 
     ioPackage.common = ioPackage.common ?? {};
     ioPackage.common.name = identity.adapterName;
-    ioPackage.common.title = identity.title;
+    delete ioPackage.common.title;
 
     const titleLang = ioPackage.common.titleLang ?? {};
     const langKeys = Object.keys(titleLang);
