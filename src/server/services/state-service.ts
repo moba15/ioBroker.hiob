@@ -95,21 +95,25 @@ export function addStateServices(gRpcServer: grpc.Server, adapter: m.SamartHomeH
                 return val === 'true' || val === 1 || val === '1';
             };
 
-            const pushState = (objectId: string, object: ioBroker.Object): void => {
+            const pushState = (objectId: string, object: ioBroker.AnyObject): void => {
+                const common = object.common as Record<string, any> | undefined;
+                if (!common) {
+                    return;
+                }
                 result.push(
                     new proto.State({
                         stateId: objectId,
                         common: new proto.State.StateCommon({
-                            name: object.common.name?.toString() ?? 'No name found',
-                            unit: object.common.unit?.toString(),
-                            desc: object.common.desc?.toString() ?? 'No name found',
-                            max: safeNumber(object.common.max),
-                            min: safeNumber(object.common.min),
-                            type: object.common.type?.toString() ?? 'No name found',
-                            step: safeNumber(object.common.step),
-                            read: safeBool(object.common.read),
-                            write: safeBool(object.common.write),
-                            role: object.common.role?.toString() ?? '',
+                            name: common.name?.toString() ?? 'No name found',
+                            unit: common.unit?.toString(),
+                            desc: common.desc?.toString() ?? 'No name found',
+                            max: safeNumber(common.max),
+                            min: safeNumber(common.min),
+                            type: common.type?.toString() ?? 'No name found',
+                            step: safeNumber(common.step),
+                            read: safeBool(common.read),
+                            write: safeBool(common.write),
+                            role: common.role?.toString() ?? '',
                         }),
                     }),
                 );
@@ -120,8 +124,7 @@ export function addStateServices(gRpcServer: grpc.Server, adapter: m.SamartHomeH
 
             if (call.request.filterPatterns.length != 0) {
                 adapter.log.debug(`Get all objects with filter patterns: ${call.request.filterPatterns.join(', ')}`);
-                let objects: Record<string, ioBroker.Object | null> =
-                    await adapter.getForeignObjectsAsync('system.adapter.*.alive');
+                let objects = await adapter.getForeignObjectsAsync('system.adapter.*.alive');
                 for (const objectId in objects) {
                     const obj = objects[objectId];
                     if (obj) {
@@ -138,7 +141,7 @@ export function addStateServices(gRpcServer: grpc.Server, adapter: m.SamartHomeH
                     }
                 }
             } else {
-                const objects: Record<string, ioBroker.Object | null> = await adapter.getForeignObjectsAsync('*');
+                const objects = await adapter.getForeignObjectsAsync('*');
                 adapter.log.debug(`Get all objects without filter patterns${Object.keys(objects).length}`);
                 for (const objectId in objects) {
                     const obj = objects[objectId];
