@@ -7,10 +7,11 @@ import { EventEmitter } from 'node:events';
 import { Events, StateChangeEvent } from '../listener/listener';
 import type { SamartHomeHandyBis } from '../main';
 import type { Client } from '../server/client';
+import type { NotificationManager } from './notification_manager';
 
 describe('NotificationManager', () => {
     let sendNotificationViaSupabaseStub: sinon.SinonStub;
-    let NotificationManagerClass: typeof import('./notification_manager').NotificationManager;
+    let NotificationManagerClass: typeof NotificationManager;
 
     beforeEach(() => {
         sendNotificationViaSupabaseStub = sinon.stub().resolves(true);
@@ -58,7 +59,10 @@ describe('NotificationManager', () => {
         const { adapter, listener, setStateAsync } = createAdapterMock();
         new NotificationManagerClass(adapter);
 
-        listener.emit(Events.StateChange, new StateChangeEvent('hiob.0.devices.phone1.notification', 'Door open', false));
+        listener.emit(
+            Events.StateChange,
+            new StateChangeEvent('hiob.0.devices.phone1.notification', 'Door open', false),
+        );
         await new Promise(resolve => setTimeout(resolve, 10));
 
         expect(sendNotificationViaSupabaseStub.calledOnceWithExactly(adapter, 'phone1', 'Door open')).to.be.true;
@@ -71,7 +75,10 @@ describe('NotificationManager', () => {
         const { adapter, listener, setStateAsync } = createAdapterMock();
         new NotificationManagerClass(adapter);
 
-        listener.emit(Events.StateChange, new StateChangeEvent('hiob.0.devices.phone1.notification', 'Door open', true));
+        listener.emit(
+            Events.StateChange,
+            new StateChangeEvent('hiob.0.devices.phone1.notification', 'Door open', true),
+        );
         listener.emit(Events.StateChange, new StateChangeEvent('hiob.0.devices.phone1.approved', true, false));
         listener.emit(Events.StateChange, new StateChangeEvent('other.0.devices.phone1.notification', 'Hi', false));
         await new Promise(resolve => setTimeout(resolve, 10));

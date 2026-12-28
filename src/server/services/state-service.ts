@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-base-to-string */
 import type * as m from '../..//main';
 import * as grpc from '@grpc/grpc-js';
 import * as proto from '../../generated/state/state';

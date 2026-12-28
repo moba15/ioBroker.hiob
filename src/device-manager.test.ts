@@ -118,8 +118,8 @@ describe('DeviceManager', () => {
         });
 
         expect(mock.log.error.calledOnce).to.be.true;
-        expect(mock.sendTo.calledWith('system.adapter.admin.0', 'getDevices', { error: 'DB unavailable' }, callback))
-            .to.be.true;
+        expect(mock.sendTo.calledWith('system.adapter.admin.0', 'getDevices', { error: 'DB unavailable' }, callback)).to
+            .be.true;
     });
 
     it('should update approval state and emit stateChange immediately on setDeviceApproval', async () => {
@@ -150,8 +150,8 @@ describe('DeviceManager', () => {
                 }),
             ),
         ).to.be.true;
-        expect(mock.sendTo.calledWith('system.adapter.admin.0', 'setDeviceApproval', { success: true }, callback)).to
-            .be.true;
+        expect(mock.sendTo.calledWith('system.adapter.admin.0', 'setDeviceApproval', { success: true }, callback)).to.be
+            .true;
     });
 
     it('should report an error when setDeviceApproval fails to write state', async () => {

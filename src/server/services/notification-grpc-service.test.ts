@@ -59,7 +59,10 @@ describe('notification-grpc-service (addNotificationServices)', () => {
 
         const fetchCallback = sinon.spy();
         await handlers.fetchNotifications(
-            { metadata: new grpc.Metadata(), request: proto.FetchNotificationsRequest.fromObject({ deviceId: 'dev-1' }) },
+            {
+                metadata: new grpc.Metadata(),
+                request: proto.FetchNotificationsRequest.fromObject({ deviceId: 'dev-1' }),
+            },
             fetchCallback,
         );
         expect(fetchCallback.calledOnce).to.be.true;
@@ -106,14 +109,32 @@ describe('notification-grpc-service (addNotificationServices)', () => {
         // Why: Mobile apps fetch pending notifications after receiving a tickle and must never crash on bad queue state.
         getStateAsync.withArgs('devices.dev-1.notification_queue').resolves({
             val: JSON.stringify([
-                { id: 'n1', title: 'Doorbell', body: 'Someone at the door', ts: 1700000100, group: false, data: ['cam1'] },
-                { id: 'n2', title: 'Alarm', body: 'Motion detected', ts: 1700000200, group: true, groupKey: 'sec', locked: true },
+                {
+                    id: 'n1',
+                    title: 'Doorbell',
+                    body: 'Someone at the door',
+                    ts: 1700000100,
+                    group: false,
+                    data: ['cam1'],
+                },
+                {
+                    id: 'n2',
+                    title: 'Alarm',
+                    body: 'Motion detected',
+                    ts: 1700000200,
+                    group: true,
+                    groupKey: 'sec',
+                    locked: true,
+                },
             ]),
         });
 
         const cb = sinon.spy();
         await handlers.fetchNotifications(
-            { metadata: new grpc.Metadata(), request: proto.FetchNotificationsRequest.fromObject({ deviceId: 'dev-1' }) },
+            {
+                metadata: new grpc.Metadata(),
+                request: proto.FetchNotificationsRequest.fromObject({ deviceId: 'dev-1' }),
+            },
             cb,
         );
 
@@ -129,7 +150,10 @@ describe('notification-grpc-service (addNotificationServices)', () => {
         getStateAsync.withArgs('devices.dev-1.notification_queue').resolves({ val: '{invalid-json' });
         const corruptCb = sinon.spy();
         await handlers.fetchNotifications(
-            { metadata: new grpc.Metadata(), request: proto.FetchNotificationsRequest.fromObject({ deviceId: 'dev-1' }) },
+            {
+                metadata: new grpc.Metadata(),
+                request: proto.FetchNotificationsRequest.fromObject({ deviceId: 'dev-1' }),
+            },
             corruptCb,
         );
         expect(corruptCb.firstCall.args[0]).to.be.null;

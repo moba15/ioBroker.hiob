@@ -111,7 +111,11 @@ describe('SamartHomeHandyBis (main adapter)', () => {
             },
         });
         fake.getForeignObjectAsync.withArgs('zigbee.0.lamp1').resolves({
-            common: { name: { de: 'Wohnzimmerlampe', en: 'Living Lamp' }, role: 'switch.light', custom: { hist: true } },
+            common: {
+                name: { de: 'Wohnzimmerlampe', en: 'Living Lamp' },
+                role: 'switch.light',
+                custom: { hist: true },
+            },
         });
         fake.getForeignObjectAsync.withArgs('zigbee.0.sensor1').resolves({
             common: { name: { en: 'Only English' }, role: 'value.temperature' },
@@ -275,8 +279,7 @@ describe('SamartHomeHandyBis (main adapter)', () => {
         await new Promise(resolve => setTimeout(resolve, 10));
 
         expect(sendNotificationViaSupabaseStub.calledOnceWithExactly(adapter, 'phone-1', 'Washer finished')).to.be.true;
-        expect(
-            fake.sendTo.calledWith('system.adapter.javascript.0', 'sendNotification', { success: true }, validCb),
-        ).to.be.true;
+        expect(fake.sendTo.calledWith('system.adapter.javascript.0', 'sendNotification', { success: true }, validCb)).to
+            .be.true;
     });
 });
