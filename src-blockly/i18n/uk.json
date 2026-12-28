@@ -1,0 +1,14 @@
+{
+    "hiob": "hiob",
+    "hiob_anyInstance": "усі екземпляри",
+    "hiob_allDevices": "усі пристрої",
+    "hiob_device": "пристрій",
+    "hiob_message": "повідомлення",
+    "hiob_tooltip": "Надіслати повідомлення в HioB",
+    "hiob_log_none": "немає",
+    "hiob_log_debug": "debug",
+    "hiob_log_info": "info",
+    "hiob_log_warn": "warn",
+    "hiob_log_error": "error",
+    "hiob_log": "рівень логування"
+}

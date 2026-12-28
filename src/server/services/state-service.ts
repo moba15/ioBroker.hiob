@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-base-to-string */
 import type * as m from '../..//main';
 import * as grpc from '@grpc/grpc-js';
 import * as proto from '../../generated/state/state';
@@ -8,7 +7,7 @@ import { checkAuthentication } from './authenticator/authenticator';
 export function addStateServices(gRpcServer: grpc.Server, adapter: m.SamartHomeHandyBis): void {
     gRpcServer.addService(proto.StateUpdateClient.service, {
         Subscibe: async (call: grpc.ServerWritableStream<StateSubscribtion, proto.StatesValueUpdate>) => {
-            const authStatus = checkAuthentication(call.metadata);
+            const authStatus = await checkAuthentication(call.metadata, adapter);
             if (authStatus.code != grpc.status.OK) {
                 call.emit('error', authStatus);
                 return;
@@ -19,12 +18,12 @@ export function addStateServices(gRpcServer: grpc.Server, adapter: m.SamartHomeH
             const id = call.metadata.get('deviceId')[0].toString();
             adapter.listener.addWriter(id, call);
         },
-        UpdateValue: (
+        UpdateValue: async (
             call: grpc.ServerUnaryCall<proto.StateValueUpdateRequest, proto.StateValueUpdateResponse>,
             _callback: grpc.sendUnaryData<proto.StateValueUpdateResponse>,
         ) => {
             adapter.log.debug(`Update value for state ${call.request.stateId} to ${call.request.value}`);
-            const authStatus = checkAuthentication(call.metadata);
+            const authStatus = await checkAuthentication(call.metadata, adapter);
             if (authStatus.code != grpc.status.OK) {
                 call.emit('error', authStatus);
                 return;
@@ -68,82 +67,91 @@ export function addStateServices(gRpcServer: grpc.Server, adapter: m.SamartHomeH
             }
             call.write(new proto.SearchStateResponse({ states: firstLevelResponse }));
         },
-        GetAllObjects: async (
-            call: grpc.ServerUnaryCall<proto.AllObjectRequest, proto.AllObjectsResults>,
-            callback: grpc.sendUnaryData<proto.AllObjectsResults>,
-        ) => {
-            const result: proto.State[] = [];
-            if (call.request.filterPatterns.length != 0) {
-                let objects: Record<string, ioBroker.Object> =
-                    await adapter.getForeignObjectsAsync('system.adapter.*.alive');
-                for (const objectId in objects) {
-                    const object = objects[objectId];
-                    result.push(
-                        new proto.State({
-                            stateId: objectId,
-                            common: new proto.State.StateCommon({
-                                name: object.common.name?.toString() ?? 'No name found',
-                                unit: object.common.unit,
-                                desc: object.common.desc?.toString() ?? 'No name found',
-                                max: object.common.max,
-                                min: object.common.min,
-                                type: object.common.type?.toString() ?? 'No name found',
-                                step: object.common.step,
-                                read: object.common.read,
-                                write: object.common.write,
-                                role: object.common.role,
-                            }),
+        GetAllObjects: async (call: grpc.ServerWritableStream<proto.AllObjectRequest, proto.AllObjectsResults>) => {
+            let result: proto.State[] = [];
+
+            const sendBatch = (): void => {
+                if (result.length > 0) {
+                    call.write(new proto.AllObjectsResults({ states: result }));
+                    result = [];
+                }
+            };
+
+            const safeNumber = (val: any): number | undefined => {
+                if (val === undefined || val === null) {
+                    return undefined;
+                }
+                const num = Number(val);
+                return isNaN(num) ? undefined : Math.round(num);
+            };
+            const safeBool = (val: any): boolean => {
+                if (val === undefined || val === null) {
+                    return false;
+                }
+                if (typeof val === 'boolean') {
+                    return val;
+                }
+                return val === 'true' || val === 1 || val === '1';
+            };
+
+            const pushState = (objectId: string, object: ioBroker.AnyObject): void => {
+                const common = object.common as Record<string, any> | undefined;
+                if (!common) {
+                    return;
+                }
+                result.push(
+                    new proto.State({
+                        stateId: objectId,
+                        common: new proto.State.StateCommon({
+                            name: common.name?.toString() ?? 'No name found',
+                            unit: common.unit?.toString(),
+                            desc: common.desc?.toString() ?? 'No name found',
+                            max: safeNumber(common.max),
+                            min: safeNumber(common.min),
+                            type: common.type?.toString() ?? 'No name found',
+                            step: safeNumber(common.step),
+                            read: safeBool(common.read),
+                            write: safeBool(common.write),
+                            role: common.role?.toString() ?? '',
                         }),
-                    );
+                    }),
+                );
+                if (result.length >= 100) {
+                    sendBatch();
+                }
+            };
+
+            if (call.request.filterPatterns.length != 0) {
+                adapter.log.debug(`Get all objects with filter patterns: ${call.request.filterPatterns.join(', ')}`);
+                let objects = await adapter.getForeignObjectsAsync('system.adapter.*.alive');
+                for (const objectId in objects) {
+                    const obj = objects[objectId];
+                    if (obj) {
+                        pushState(objectId, obj);
+                    }
                 }
                 for (const filterPattern of call.request.filterPatterns) {
                     objects = await adapter.getForeignObjectsAsync(`${filterPattern}.*`);
                     for (const objectId in objects) {
-                        const object = objects[objectId];
-                        result.push(
-                            new proto.State({
-                                stateId: objectId,
-                                common: new proto.State.StateCommon({
-                                    name: object.common.name?.toString() ?? 'No name found',
-                                    unit: object.common.unit,
-                                    desc: object.common.desc?.toString() ?? 'No name found',
-                                    max: object.common.max,
-                                    min: object.common.min,
-                                    type: object.common.type?.toString() ?? 'No name found',
-                                    step: object.common.step,
-                                    read: object.common.read,
-                                    write: object.common.write,
-                                    role: object.common.role,
-                                }),
-                            }),
-                        );
+                        const obj = objects[objectId];
+                        if (obj) {
+                            pushState(objectId, obj);
+                        }
                     }
                 }
             } else {
-                const objects: Record<string, ioBroker.Object> = await adapter.getForeignObjectsAsync('*');
-
+                const objects = await adapter.getForeignObjectsAsync('*');
+                adapter.log.debug(`Get all objects without filter patterns${Object.keys(objects).length}`);
                 for (const objectId in objects) {
-                    const object = objects[objectId];
-                    result.push(
-                        new proto.State({
-                            stateId: objectId,
-                            common: new proto.State.StateCommon({
-                                name: object.common.name?.toString() ?? 'No name found',
-                                unit: object.common.unit,
-                                desc: object.common.desc?.toString() ?? 'No name found',
-                                max: object.common.max,
-                                min: object.common.min,
-                                type: object.common.type?.toString() ?? 'No name found',
-                                step: object.common.step,
-                                read: object.common.read,
-                                write: object.common.write,
-                                role: object.common.role,
-                            }),
-                        }),
-                    );
+                    const obj = objects[objectId];
+                    if (obj) {
+                        pushState(objectId, obj);
+                    }
                 }
             }
-            callback(null, new proto.AllObjectsResults({ states: result }));
+
+            sendBatch();
+            call.end();
         },
     });
 }

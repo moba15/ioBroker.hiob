@@ -1,0 +1,14 @@
+{
+    "hiob": "hiob",
+    "hiob_anyInstance": "toutes les instances",
+    "hiob_allDevices": "tous les appareils",
+    "hiob_device": "appareil",
+    "hiob_message": "message",
+    "hiob_tooltip": "Envoyer un message à HioB",
+    "hiob_log_none": "aucun",
+    "hiob_log_debug": "debug",
+    "hiob_log_info": "info",
+    "hiob_log_warn": "warn",
+    "hiob_log_error": "error",
+    "hiob_log": "niveau de journalisation"
+}

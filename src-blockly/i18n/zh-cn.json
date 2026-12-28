@@ -1,0 +1,14 @@
+{
+    "hiob": "hiob",
+    "hiob_anyInstance": "所有实例",
+    "hiob_allDevices": "所有设备",
+    "hiob_device": "设备",
+    "hiob_message": "消息",
+    "hiob_tooltip": "发送消息到 HioB",
+    "hiob_log_none": "无",
+    "hiob_log_debug": "debug",
+    "hiob_log_info": "info",
+    "hiob_log_warn": "warn",
+    "hiob_log_error": "error",
+    "hiob_log": "日志级别"
+}
