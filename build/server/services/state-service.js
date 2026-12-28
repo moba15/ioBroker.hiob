@@ -116,20 +116,24 @@ function addStateServices(gRpcServer, adapter) {
       };
       const pushState = (objectId, object) => {
         var _a, _b, _c, _d, _e, _f, _g, _h, _i;
+        const common = object.common;
+        if (!common) {
+          return;
+        }
         result.push(
           new proto.State({
             stateId: objectId,
             common: new proto.State.StateCommon({
-              name: (_b = (_a = object.common.name) == null ? void 0 : _a.toString()) != null ? _b : "No name found",
-              unit: (_c = object.common.unit) == null ? void 0 : _c.toString(),
-              desc: (_e = (_d = object.common.desc) == null ? void 0 : _d.toString()) != null ? _e : "No name found",
-              max: safeNumber(object.common.max),
-              min: safeNumber(object.common.min),
-              type: (_g = (_f = object.common.type) == null ? void 0 : _f.toString()) != null ? _g : "No name found",
-              step: safeNumber(object.common.step),
-              read: safeBool(object.common.read),
-              write: safeBool(object.common.write),
-              role: (_i = (_h = object.common.role) == null ? void 0 : _h.toString()) != null ? _i : ""
+              name: (_b = (_a = common.name) == null ? void 0 : _a.toString()) != null ? _b : "No name found",
+              unit: (_c = common.unit) == null ? void 0 : _c.toString(),
+              desc: (_e = (_d = common.desc) == null ? void 0 : _d.toString()) != null ? _e : "No name found",
+              max: safeNumber(common.max),
+              min: safeNumber(common.min),
+              type: (_g = (_f = common.type) == null ? void 0 : _f.toString()) != null ? _g : "No name found",
+              step: safeNumber(common.step),
+              read: safeBool(common.read),
+              write: safeBool(common.write),
+              role: (_i = (_h = common.role) == null ? void 0 : _h.toString()) != null ? _i : ""
             })
           })
         );
@@ -141,19 +145,28 @@ function addStateServices(gRpcServer, adapter) {
         adapter.log.debug(`Get all objects with filter patterns: ${call.request.filterPatterns.join(", ")}`);
         let objects = await adapter.getForeignObjectsAsync("system.adapter.*.alive");
         for (const objectId in objects) {
-          pushState(objectId, objects[objectId]);
+          const obj = objects[objectId];
+          if (obj) {
+            pushState(objectId, obj);
+          }
         }
         for (const filterPattern of call.request.filterPatterns) {
           objects = await adapter.getForeignObjectsAsync(`${filterPattern}.*`);
           for (const objectId in objects) {
-            pushState(objectId, objects[objectId]);
+            const obj = objects[objectId];
+            if (obj) {
+              pushState(objectId, obj);
+            }
           }
         }
       } else {
         const objects = await adapter.getForeignObjectsAsync("*");
         adapter.log.debug(`Get all objects without filter patterns${Object.keys(objects).length}`);
         for (const objectId in objects) {
-          pushState(objectId, objects[objectId]);
+          const obj = objects[objectId];
+          if (obj) {
+            pushState(objectId, obj);
+          }
         }
       }
       sendBatch();
