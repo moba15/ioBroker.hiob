@@ -120,22 +120,31 @@ export function addStateServices(gRpcServer: grpc.Server, adapter: m.SamartHomeH
 
             if (call.request.filterPatterns.length != 0) {
                 adapter.log.debug(`Get all objects with filter patterns: ${call.request.filterPatterns.join(', ')}`);
-                let objects: Record<string, ioBroker.Object> =
+                let objects: Record<string, ioBroker.Object | null> =
                     await adapter.getForeignObjectsAsync('system.adapter.*.alive');
                 for (const objectId in objects) {
-                    pushState(objectId, objects[objectId]);
+                    const obj = objects[objectId];
+                    if (obj) {
+                        pushState(objectId, obj);
+                    }
                 }
                 for (const filterPattern of call.request.filterPatterns) {
                     objects = await adapter.getForeignObjectsAsync(`${filterPattern}.*`);
                     for (const objectId in objects) {
-                        pushState(objectId, objects[objectId]);
+                        const obj = objects[objectId];
+                        if (obj) {
+                            pushState(objectId, obj);
+                        }
                     }
                 }
             } else {
-                const objects: Record<string, ioBroker.Object> = await adapter.getForeignObjectsAsync('*');
+                const objects: Record<string, ioBroker.Object | null> = await adapter.getForeignObjectsAsync('*');
                 adapter.log.debug(`Get all objects without filter patterns${Object.keys(objects).length}`);
                 for (const objectId in objects) {
-                    pushState(objectId, objects[objectId]);
+                    const obj = objects[objectId];
+                    if (obj) {
+                        pushState(objectId, obj);
+                    }
                 }
             }
 
