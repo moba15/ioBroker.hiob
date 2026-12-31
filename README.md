@@ -187,7 +187,7 @@ A heartfelt thank you to everyone who has contributed to this project! Whether t
 
 MIT License
 
-Copyright (c) 2023-2026 mor15Euro moritz@bachmaiers.de
+Copyright (c) 2023-2027 mor15Euro moritz@bachmaiers.de
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
